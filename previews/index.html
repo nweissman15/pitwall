@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Previews Countdown: when does your movie really start?</title>
+<title>TrailerClock: when does your movie really start?</title>
 <meta name="description" content="Pick your movie, theater and showtime. See when to be in your seat and follow the previews with a live countdown. Free, no sign-up.">
 <meta name="theme-color" content="#1d070d">
 <meta property="og:title" content="When does your movie really start?">
@@ -68,7 +68,7 @@ dialog{width:min(560px,100%);max-width:none;height:100dvh;max-height:none;margin
 footer{max-width:560px;margin:30px auto 0;color:var(--soft);font-size:14px}footer summary{min-height:44px;display:flex;align-items:center;color:var(--ice);font-weight:600;cursor:pointer}footer p{margin-top:10px}footer a{color:var(--ice)}.dim footer{display:none}
 @media(min-width:760px){.screen{width:380px;top:22%}.screen b{font-size:104px}.screen h1{font-size:62px}.screen h1.long{font-size:44px}.hero{height:460px}.ticket{margin-top:-46px}dialog{height:min(760px,92dvh);margin:auto;border-radius:22px}}
 @media(prefers-reduced-motion:no-preference){.screen{animation:lit .5s ease-out}@keyframes lit{from{opacity:0}}}
-</style>
+.brand{position:absolute;inset:7px 0 auto;text-align:center;color:#fff;font-size:21px;line-height:1.2;font-weight:800;font-stretch:80%}@media(min-width:760px){.brand{font-size:29px;top:10px}}</style>
 </head>
 <body>
 <main><div id="app"></div>
@@ -94,7 +94,7 @@ const theaters=()=>TH?Promise.resolve(TH):fetch('theaters.json').then(r=>{if(!r.
 const UP=[['2027-01-15','The Beekeeper 2'],['2027-01-15','Children of Blood and Bone'],['2027-02-05','Ice Age: Boiling Point'],['2027-02-05','The Comeback King'],['2027-02-12',"Narnia: The Magician's Nephew"],['2027-02-26','K-Pop: The Debut'],['2027-03-05','Gatto'],['2027-03-05','The Thomas Crown Affair'],['2027-03-12','The Exorcist: Martyrs'],['2027-03-19','Sonic the Hedgehog 4'],['2027-03-26','Godzilla x Kong: Supernova'],['2027-04-16','Not Alone'],['2027-04-23','Spaceballs: The New One'],['2027-04-30','The Legend of Zelda'],['2027-05-21','How to Train Your Dragon 2'],['2027-05-28','Star Wars: Starfighter'],['2027-06-04','John Rambo'],['2027-06-18','Spider-Man: Beyond the Spider-Verse'],['2027-06-30','Shrek 5'],['2027-07-09','Man of Tomorrow'],['2027-07-23','A Minecraft Movie Squared'],['2027-08-06','The Bluey Movie']];
 let S={t:null,logs:[],view:'home',last:null}, more=false, can=true, draft=null, armed=null;
 const count=(()=>{ // anonymous totals only
-  const off=!/github\.io$/.test(location.hostname)||navigator.globalPrivacyControl||navigator.doNotTrack==='1',clean=(x,d)=>((x||'').toLowerCase().replace(/[^a-z0-9.-]+/g,'-').slice(0,40)||d);
+  const off=!/(github\.io|trailerclock\.netlify\.app|trailerclock\.com)$/.test(location.hostname)||navigator.globalPrivacyControl||navigator.doNotTrack==='1',clean=(x,d)=>((x||'').toLowerCase().replace(/[^a-z0-9.-]+/g,'-').slice(0,40)||d);
   let src='direct';try{const q=new URLSearchParams(location.search),h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'',r=h==='t.co'||h==='x.com'?'x':h.match(/(^|\.)(tiktok|instagram|facebook|youtube|reddit|google|bing)\./)?.[2]||h;
     const old=JSON.parse(sessionStorage.getItem('pc-src')||'null'),u=q.get('utm_source');
     src=old&&!u?old:clean(u||(r&&r!==location.hostname?r:''),'direct');
@@ -141,7 +141,7 @@ function screenOf(d){
 function form(){
   draft??=S.t?{...S.t}:blank();const d=draft,days=[...Array(14)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()+i);return[day(x),i===0?'Today':i===1?'Tomorrow':x.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})]});
   if(!days.some(x=>x[0]===d.date))days.unshift([d.date,new Date(d.date+'T12:00').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})]);
-  return`<div class="hero">${art}<div class="screen" id="scr">${screenOf(d)}</div></div>
+  return`<div class="hero">${art}<div class="brand">TrailerClock</div><div class="screen" id="scr">${screenOf(d)}</div></div>
   <form id="f"><div class="ticket"><button type="button" id="p-movie"><span><small>Movie</small><b class="${d.movie?'':'ask'}">${esc(d.movie||'Pick your movie')}</b></span>${chev}</button>
   <button type="button" id="p-theater"><span><small>${esc(d.city||'Theater')}</small><b class="${d.theater?'':'ask'}">${esc(d.theater||'Find your theater')}</b></span>${chev}</button>
   <div class="stub"><label>Day<select id="f-date">${days.map(x=>`<option value="${x[0]}"${x[0]===d.date?' selected':''}>${x[1]}</option>`).join('')}</select></label><label>Showtime<input id="f-time" type="time" required value="${esc(d.time)}"></label></div></div>
@@ -182,7 +182,7 @@ dlg.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b){if(
   dlg.close();draw();$(kind==='movie'?(d.theater?'p-movie':'p-theater'):'f-time')?.focus()});
 function home(){
   const t=S.t,e=est(t),trip=t.travel??30,today=day(new Date(t.show))===day(new Date());
-  return`<div class="hero">${art}<div class="screen"><span>Be in your seat by</span><b>${short(e.seat)}</b><span>Movie likely starts ${time(e.likely)}</span></div></div>
+  return`<div class="hero">${art}<div class="brand">TrailerClock</div><div class="screen"><span>Be in your seat by</span><b>${short(e.seat)}</b><span>Movie likely starts ${time(e.likely)}</span></div></div>
   <div class="side"><div class="col"><div><h1>${esc(t.movie)}</h1><p class="soft">${esc(t.theater)}${t.city?' in '+esc(t.city):''}, ${today?'':new Date(t.show).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'})+', '}showtime ${time(t.show)}</p></div>
   <div class="seg"><button id="safe" aria-pressed="${t.safe!==false}">Play it safe</button><button id="close" aria-pressed="${t.safe===false}">Cut it close</button></div>
   <div class="card"><div class="leave"><div><h2>Leave at ${time(e.seat-trip*M)}</h2><p class="soft small">${trip} min to get to your seat</p></div><div class="step"><button id="less" aria-label="5 minutes less travel"${trip<5?' disabled':''}>−</button><button id="morey" aria-label="5 minutes more travel">+</button></div></div><a class="link" style="display:inline-block;font-weight:600" href="${esc(cal(t,e))}" target="_blank" rel="noopener">Add to Google Calendar</a></div>

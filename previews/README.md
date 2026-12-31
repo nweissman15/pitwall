@@ -1,4 +1,4 @@
-# Previews Countdown
+# TrailerClock
 
 A separate small site that shares this repository's GitHub Pages hosting. Static files only, no build step.
 
