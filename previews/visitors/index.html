@@ -1,33 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Visitor numbers: TrailerClock</title>
-<style>@font-face{font-family:Archivo;src:url(../archivo.woff2) format("woff2");font-weight:400 800;font-stretch:75% 100%}
-*{box-sizing:border-box}body{margin:0;background:#1d070d;color:#fff;font:16px/1.45 Archivo,Arial,sans-serif}main{max-width:760px;margin:auto;padding:32px 16px 60px;display:grid;gap:26px}h1,h2,p{margin:0}h1{font-size:36px;line-height:1.05}h2{font-size:22px;margin-bottom:10px}
-.big{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.big b{display:block;font-size:48px;line-height:1;font-weight:800;font-stretch:80%;color:#a9e6f5}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:9px 0;border-top:1px solid #3a101a;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}th{color:#e9bcc5;font-weight:500}
-label{display:block;font-weight:600}input{display:block;width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid #8a4553;border-radius:12px;background:#3a101a;color:#fff;font:inherit}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-button{min-height:48px;border:0;border-radius:24px;background:#d3203f;color:#fff;font:inherit;font-weight:700;padding:0 22px;margin-top:12px;cursor:pointer}:focus-visible{outline:3px solid #a9e6f5;outline-offset:2px}output{display:block;margin-top:12px;padding:12px;background:#a9e6f5;color:#1d2e33;border-radius:12px;overflow-wrap:anywhere}.soft{color:#e9bcc5;font-size:14px}</style></head>
-<body><main><div><h1>TrailerClock visitors</h1><p class="soft" id="st" role="status">Loading.</p></div>
-<div class="big"><div><b id="v">–</b>visits</div><div><b id="s">–</b>movies saved</div><div><b id="t">–</b>start times logged</div></div>
-<section><h2>Where they came from</h2><table><thead><tr><th>Source</th><th>Visits</th><th>Saved a movie</th></tr></thead><tbody id="src"></tbody></table></section>
-<section><h2>Campaigns</h2><table><tbody id="camp"></tbody></table></section>
-<section><h2>Last 7 days</h2><table><tbody id="days"></tbody></table></section>
-<section><h2>Make a tracked link</h2><form id="f"><div class="g"><label>Source<input id="a" required value="tiktok" maxlength="40"></label><label>Type<input id="b" value="social" maxlength="40"></label><label>Campaign<input id="c" value="launch" maxlength="40"></label></div><button>Make and copy link</button><output id="o" hidden></output></form></section>
-<p class="soft">A visit is counted once per browser tab. People who block tracking aren't counted, and anyone can reload a page, so treat these as close, not exact. This page isn't linked from the site, but anyone with its address can open it.</p></main>
-<script>
-const N='https://abacus.jasoncameron.dev/get/previews-countdown-q7m4/',$=i=>document.getElementById(i),clean=x=>x.toLowerCase().replace(/[^a-z0-9.-]+/g,'-').slice(0,40);
-let mine={s:[],c:['launch']};try{mine=JSON.parse(localStorage.getItem('pc-links'))||mine}catch{}
-let bad=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const get=async k=>{for(let i=0;i<4;i++){try{const r=await fetch(N+k,{cache:'no-store'});if(r.status===404)return 0;if(r.status===429){await wait(2500);continue}if(!r.ok)throw 0;return(await r.json()).value}catch{break}}bad++;return null};
-const cell=(tr,x)=>{const d=tr.insertCell();d.textContent=x??'?'};
-(async()=>{
-  [$('v').textContent,$('s').textContent,$('t').textContent]=(await Promise.all(['visits','saved','started'].map(get))).map(x=>x??'?');
-  const S=[...new Set(['direct','tiktok','instagram','youtube','facebook','x','reddit','google','email',...mine.s])];
-  const rows=[];for(const s of S){const v=await get('src-'+s);if(v||v===null)rows.push([s,v,v?await get('saved-src-'+s):null]);}
-  rows.sort((a,b)=>(b[1]||0)-(a[1]||0));for(const r of rows){const tr=$('src').insertRow();r.forEach(x=>cell(tr,x))}if(!rows.length)cell($('src').insertRow(),'No visits yet');
-  for(const c of mine.c){const tr=$('camp').insertRow();cell(tr,c);cell(tr,await get('camp-'+c))}
-  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),tr=$('days').insertRow();cell(tr,d.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'}));cell(tr,await get('day-'+k))}
-  $('st').textContent=bad?'Some numbers didn\'t load. Reload in a minute.':'Updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-})();
-$('f').onsubmit=async e=>{e.preventDefault();const a=clean($('a').value),b=clean($('b').value),c=clean($('c').value),u=new URL('../',location.href);u.searchParams.set('utm_source',a);if(b)u.searchParams.set('utm_medium',b);if(c)u.searchParams.set('utm_campaign',c);
-  mine.s=[...new Set([...mine.s,a])];if(c)mine.c=[...new Set([...mine.c,c])];try{localStorage.setItem('pc-links',JSON.stringify(mine))}catch{}
-  $('o').hidden=false;$('o').textContent=u.href;try{await navigator.clipboard.writeText(u.href)}catch{}};
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrailerClock has moved</title>
+<link rel="canonical" href="https://trailerclock.netlify.app/visitors/"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<script>location.replace('https://trailerclock.netlify.app/visitors/'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=https://trailerclock.netlify.app/visitors/"></noscript></head>
+<body style="margin:0;padding:40px 20px;background:#1d070d;color:#fff;font:18px/1.5 Arial,sans-serif"><p>TrailerClock has moved to <a style="color:#a9e6f5" href="https://trailerclock.netlify.app/visitors/">trailerclock.netlify.app</a>.</p></body></html>
